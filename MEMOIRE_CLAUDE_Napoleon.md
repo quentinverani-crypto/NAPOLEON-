@@ -1,19 +1,19 @@
 # MÉMOIRE CLAUDE — NAPOLEON Médical (bloc-notes inter-sessions)
 
 > **Rôle** : mémoire synthétique du projet et des conversations, chargée automatiquement à chaque session via `CLAUDE.md`. À lire avant chaque réponse. À mettre à jour à chaque échange qui valide une décision ou apporte un fait nouveau. Ne contient que des faits vérifiés ou des décisions prises avec Quentin.
-> **Dernière mise à jour** : 2026-11-04 (session « audit référencement IA / GEO »).
+> **Dernière mise à jour** : 2026-12-11 (session 2 : audit référencement IA v2).
 
 ## 1. Le projet (faits établis)
 
 - **Produit** : NAPOLEON Médical, assistant IA de consultation pour médecins en France. Deux usages : dictée médicale (retranscription, correction, structuration) et assistant de consultation (écoute, distinction médecin/patient, remplissage du dossier patient, rédaction compte rendu + ordonnance + courrier d'adressage). Le médecin relit et valide ; l'IA ne décide rien. Navigateur, sans installation. Pas encore d'intégration aux logiciels métier (export texte/CSV/PDF). Option POSOS (+29 €/mois).
-- **Société** : NAPOLEON, siège Claira (66530, Pyrénées-Orientales), immatriculée 21/01/2026, capital 1 000 €, président Quentin Verani (source Pappers). Fondateurs : **Quentin Verani** (médecin ORL, thèse Montpellier 2024) et **Laury Monge** (responsable commerciale).
-- **Offre (oct. 2026, HT)** : Freemium 0 €/mois (dictée illimitée, assistant limité à 4 h) · Programme Fondateurs 39 €/mois (200 premiers médecins, 1er mois offert, tarif conservé) · Praticien 59 €/mois (14 j d'essai).
-- **Preuves affichées** : 100+ professionnels, 2000+ consultations, < 5 % de corrections ; 7 témoignages (prénoms seuls).
-- **Sécurité** : serveurs en France, infrastructures certifiées HDS, RGPD, audio non conservé, aucun entraînement sur les consultations ; corpus vocal via contributeurs rémunérés (objectif 20 000 phrases, programme « Prêtez votre voix »).
-- **Contact** : contact@napoleonmedical.fr · +33 7 66 70 47 83 (affiché uniquement sur une page noindex).
-- **Site live** : https://www.napoleonmedical.fr — projet Vercel `napoleon_medical_site_vitrine` (team `team_HopPgFqIDoIlnEoZUVkI73dx`). Export statique « Claude Design » + `js/router.js` + `scripts/build-routes.py` (une page HTML par route). **Ce code n'est pas dans ce dépôt GitHub.** Apex → 301 www. Anciens projets Vercel : `napoleon` (napoleon-six.vercel.app) et `napoleon-site-vitrine-3` (sans redirection, à vérifier).
+- **Société** : NAPOLEON, SAS, **capital 20 000 €**, siège **Centre d'affaires, 11 avenue de Madrid, 66270 Le Soler** (mentions légales du 26/11/2026 ; Pappers lisait encore Claira, capital 1 000 €, en janvier 2026 → transfert à vérifier), **RCS Perpignan 100 038 843**, TVA FR93 100 038 843, immatriculée 21/01/2026, président Quentin Verani. « NAPOLEON Médical » est une marque de NAPOLEON. Fondateurs : **Dr Quentin Verani** (médecin ORL, thèse Montpellier 2024) et **Laury Monge** (responsable commerciale).
+- **Offre (déc. 2026, HT, par médecin, sans engagement)** : Freemium 0 €/mois (**10 dictées/mois** + assistant IA 4 h/mois ; l'ancien « dictée illimitée » d'octobre n'est plus vrai) · Programme Fondateurs 39 €/mois (200 premiers, 30 jours gratuits, tarif conservé) · Praticien 59 €/mois (14 j d'essai) · option POSOS 29 €/mois.
+- **Preuves affichées (déc. 2026)** : **25+ professionnels, 1000+ consultations**, < 5 % de corrections « à titre indicatif » (en nov. : 100+/2000+) ; 7 témoignages (prénoms seuls).
+- **Sécurité** : application et données chez **Clever Cloud**, modèles d'IA chez **Scaleway** (Paris), deux hébergeurs certifiés HDS ; RGPD ; audio non conservé ; aucun entraînement sur les consultations. Programme « Prêtez votre voix » : `/contribuer` redirige désormais vers l'accueil (statut à confirmer).
+- **Contact** : contact@napoleonmedical.fr · +33 7 66 70 47 83 (public dans les mentions légales) · LinkedIn entreprise : https://www.linkedin.com/company/126323977 · application : app.napoleonmedical.fr.
+- **Site live** : https://www.napoleonmedical.fr — projet Vercel `napoleon_medical_site_vitrine` (team `team_HopPgFqIDoIlnEoZUVkI73dx`). Export statique « Claude Design » + `js/router.js` + `scripts/build-routes.py` (une page HTML par route, 17 URL dans le sitemap, variantes `.md` par page, `llms.txt`, `llms-full.txt`, `agents.md`). **Ce code n'est pas dans ce dépôt GitHub.** Apex → 301 www. Anciens projets Vercel : `napoleon` (napoleon-six.vercel.app) et `napoleon-site-vitrine-3` (toujours sans redirection au 11/12/2026).
 - **Ce dépôt** (`quentinverani-crypto/napoleon-`) : Next.js 16 / React 19 / Tailwind 4 / GSAP, ancienne landing « La voix médicale souveraine » + `/vitrine` (positionnement blockchain, 250 pionniers) : **obsolète par rapport au site live**. Docs internes : Business_Plan, Etude_De_Marche, mission_vision_valeurs (cibles initiales radiologie/ORL, pilote 66).
-- **Marché / concurrents cités par les IA** : Nabla, Doctolib Assistant (79 € TTC/mois), Heidi (gratuit, australien), Loquii (Equasens), Scribe Médical (OVH HDS), Dragon Medical One, Maiia/Cegedim, Calmedica, Tandem, Praxy, Meditext.
+- **Marché / concurrents cités par les IA** : Nabla, Doctolib Assistant (64–79 € TTC/mois), Heidi (gratuit, australien), Loquii (Equasens, crédits), Scribe Médical (OVH HDS), Dragon Medical One, Maiia/Cegedim, Calmedica, Tandem, Praxy, Meditext, DALVIA Vox, DocNote, Weda, easy-care, toubib.app.
 
 ## 2. Préférences de travail de Quentin
 
@@ -24,13 +24,19 @@
 
 ## 3. Compétences disponibles
 
-- **Projet** (`.claude/skills/`) : `napoleon-referencement-ia` (créée le 2026-11-04 : audit GEO, script de vérification, prompts de test, kit) · `gsap-*` · `ui-ux-pro-max`.
+- **Projet** (`.claude/skills/`) : `napoleon-referencement-ia` (créée le 2026-11-04, enrichie le 2026-12-11 : audit GEO, script de vérification avec contrôle de cohérence des offres, prompts de test, kit) · `gsap-*` · `ui-ux-pro-max`.
 - **Compte Claude** : `napoleon-items-recommandation`, `napoleon-reco-passes-directes` (corpus de dictée ASR, hors référencement).
 - **Plugin `seo-aeo-geo-ultimate`** : `ai-search-research`, `seo-geo`, `seo-aeo`, `ai-visibility-monitor`, `seo-authority`, `seo-schema`, `seo-local`, `seo-audit`, `seo-action-plan`… (protocoles formels, hash-pinés : à utiliser pour un audit reproductible).
 
 ## 4. Historique des sessions
 
-### 2026-11-04 — Audit référencement IA (ChatGPT / Perplexity / Gemini / Claude / Copilot)
+### 2026-12-11 — Audit référencement IA v2 (« tu peux me refaire l'audit ? »)
+- **Constats** : 3 points v1 faits (mentions légales en vraies URL avec identité complète, LinkedIn relié partout, hébergeurs nommés), 4 partiels (Organization enrichi sans adresse/legalName/foundingDate, AboutPage+Person Quentin sans sameAs, llms.txt/agents.md mais pas de fiche d'identité dans le HTML, llms-full + .md mais pas de RSS), 6 non faits (témoignages, auteur des articles, pages comparatives/spécialités, index périmé, anciens déploiements Vercel, pages produit minces). Au-delà de la v1 : robots étendu, FAQPage sur /tarifs, agents.md, Markdown par page avec `Accept: text/markdown`.
+- **Nouveau et urgent** : `llms.txt` (12/11) dit « Freemium : dictée illimitée » alors que /tarifs (10/12) dit 10 dictées/mois → contradiction lue par les IA. Siège Le Soler vs Claira au registre. KPI révisés 25+/1000+.
+- **Présence externe** : toujours zéro (presse, comparatifs dont 2 nouveaux : lafabriquedunet, lumyniq ; avis ; vidéo). Page LinkedIn non indexée. Index Google/Bing (via moteur tiers) toujours sur l'ancien site.
+- **Livrables** : `Audit_Referencement_IA_Napoleon_v2.md` (suivi des 13 points, 8 constats nouveaux, plan P0–P3, kit v2 avec fiche d'identité corrigée), mémoire et compétence mises à jour, script `check_site.sh` enrichi d'une vérification de cohérence des offres.
+
+### 2026-11-04 — Audit référencement IA v1 (ChatGPT / Perplexity / Gemini / Claude / Copilot)
 - **Demande** : visiter le site et donner des mesures rapides pour être le mieux cité par les IA, sans oublier presse, LinkedIn, etc.
 - **Constats clés** : base technique du site très bonne (robots IA autorisés, sitemap 15 URL, llms.txt, JSON-LD Organization/WebSite/SoftwareApplication/FAQPage 28 Q-R/Article ×3, pages statiques propres). **Zéro mention externe** (presse, comparatifs, LinkedIn, annuaires, avis). Index Google/Bing périmé (ancien site). Entité peu vérifiable : mentions légales en `?page=` non crawlables, pas de `sameAs`/réseaux sociaux, hébergeur HDS non nommé, /a-propos mince, témoignages prénoms seuls, incohérence « médecin ORL » (site) vs « médecin généraliste » (annuaire tiers).
 - **Livrables** : `Audit_Referencement_IA_Napoleon_v1.md` (verdict, état des lieux, plan A/B/C, checklist, kit : fiche d'identité, JSON-LD, message aux comparatifs, angles presse, protocole de mesure 10 prompts × 6 moteurs) ; compétence `.claude/skills/napoleon-referencement-ia` ; ce bloc-notes + inclusion dans `CLAUDE.md`.
@@ -38,9 +44,11 @@
 
 ## 5. Décisions validées avec Quentin
 
-- (aucune pour l'instant : en attente de retour sur le plan d'action du 2026-11-04)
+- Aucune décision explicite en conversation, mais les actions A3, A4 (partiel), A5 (partiel), A6, A7 de la v1 ont été implémentées sur le site entre le 04/11 et le 10/12/2026 : le plan v1 fait référence.
 
 ## 6. À faire / en attente
 
-- Quentin : choisir les actions de la semaine (A1–A8 de l'audit), fournir le nom de l'hébergeur HDS, les URL LinkedIn, le SIREN, et dire si Claude peut configurer les redirections Vercel des anciens déploiements.
-- Claude (si validé) : rédiger les pages mentions légales / a-propos enrichie / comparatifs ; produire le JSON-LD final ; préparer le communiqué de presse ; établir la base de mesure.
+- **P0 (Quentin ou Claude)** : corriger `llms.txt` (Freemium = 10 dictées + 4 h/mois) et faire générer llms.txt/agents.md/descriptions depuis la même table que /tarifs.
+- **P1** : indexation GSC + Bing + IndexNow (vérifier `site:` dans Google et Bing) ; redirections Vercel des anciens déploiements (Claude peut le faire sur feu vert) ; LinkedIn nom personnalisé + profils fondateurs ; JSON-LD compléments (adresse Le Soler, legalName, foundingDate, telephone, SIREN/TVA, Person Laury, sameAs, author des articles) ; vérifier publication du transfert de siège.
+- **P2/P3** : comparatifs (16 cibles), témoignages nominatifs, avis, fiche d'identité sur le site, pages produit enrichies, presse, vidéo, pages comparatives/spécialités, mesure mensuelle (base de référence à faire).
+- Questions ouvertes pour Quentin : le programme « Prêtez votre voix » est-il arrêté ? La base de mesure (10 prompts × 6 moteurs) a-t-elle été faite en novembre ? GSC/Bing sont-ils configurés ?

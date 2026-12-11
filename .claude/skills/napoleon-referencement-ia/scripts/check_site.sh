@@ -41,4 +41,13 @@ for q in mentions-legales politique-de-confidentialite conditions-generales; do
   m=$(curl -sS -A "$UA" --max-time 30 "$SITE/?page=$q" | md5sum | cut -d' ' -f1)
   [ "$m" = "$home" ] && echo "   ?page=$q → IDENTIQUE à l'accueil (non crawlable)" || echo "   ?page=$q → différent"
 done
+echo "== Cohérence des offres : llms.txt vs tarifs.md (dates + lignes Freemium / Fondateurs / Praticien)"
+curl -sS -A "$UA" --max-time 30 -o "$OUT/tarifs.md" "$SITE/tarifs.md" 2>/dev/null
+curl -sS -A "$UA" --max-time 30 -o "$OUT/agents.md" "$SITE/agents.md" 2>/dev/null
+echo "   llms.txt  : $(grep -o -i 'mise à jour[^:]*: *[0-9-]*' "$OUT/llms.txt" 2>/dev/null | head -1)"
+echo "   tarifs.md : $(grep -o '^updated: .*' "$OUT/tarifs.md" 2>/dev/null)"
+echo "   agents.md : $(grep -o -i 'mise à jour[^:]*: *[0-9-]*' "$OUT/agents.md" 2>/dev/null | head -1)"
+echo "   -- llms.txt :"; grep -i -E "freemium|fondateurs|praticien|posos" "$OUT/llms.txt" 2>/dev/null | sed 's/^/      /' | head -6
+echo "   -- tarifs.md :"; grep -i -E "freemium|fondateurs|praticien|posos|limit|illimit|€" "$OUT/tarifs.md" 2>/dev/null | sed 's/^/      /' | head -14
+echo "   -> toute divergence (illimité vs limité, prix, essai) est à corriger dans la source générée par build-routes.py"
 echo "== Terminé. Fichiers dans $OUT"
