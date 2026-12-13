@@ -44,7 +44,8 @@
 
 ## 5. Décisions validées avec Quentin
 
-- Aucune décision explicite en conversation, mais les actions A3, A4 (partiel), A5 (partiel), A6, A7 de la v1 ont été implémentées sur le site entre le 04/11 et le 10/12/2026 : le plan v1 fait référence.
+- 13/12 : Quentin valide la signature des articles par le Dr Quentin Verani.
+- Aucune décision explicite en conversation avant le 13/12, mais les actions A3, A4 (partiel), A5 (partiel), A6, A7 de la v1 ont été implémentées sur le site entre le 04/11 et le 10/12/2026 : le plan v1 fait référence.
 
 ## 6. À faire / en attente
 
@@ -52,5 +53,5 @@
 - **P1** : indexation GSC + Bing + IndexNow (vérifier `site:` dans Google et Bing) ; redirections Vercel des anciens déploiements (Claude peut le faire sur feu vert) ; LinkedIn nom personnalisé + profils fondateurs ; JSON-LD compléments (adresse Le Soler, legalName, foundingDate, telephone, SIREN/TVA, Person Laury, sameAs, author des articles) ; vérifier publication du transfert de siège.
 - **P2/P3** : comparatifs (16 cibles), témoignages nominatifs, avis, fiche d'identité sur le site, pages produit enrichies, presse, vidéo, pages comparatives/spécialités, mesure mensuelle (base de référence à faire).
 - **13/12 (capture de Quentin)** : Google Search Console est configurée ; l'accueil est « sur Google », « La page est indexée ». Reste à vérifier la date de la dernière exploration (« Afficher la page explorée ») et à demander l'indexation si elle date d'avant le redéploiement ; Bing Webmaster Tools non confirmé.
-- **Vérif 13/12 (déploiement 20:49 UTC)** : ✅ sameAs Organization = linkedin.com/company/napoleonmedical + Pappers ; ✅ legalName, adresse Le Soler, foundingDate, téléphone, TVA, SIREN ; ✅ Person Quentin sameAs (LinkedIn perso + idRef), Person Laury avec @id ; ✅ liens LinkedIn des fondateurs sur /a-propos ; ✅ llms.txt aligné sur /tarifs (20 dictées, 8 h). ⚠️ Le lien LinkedIn visible du pied de page a disparu de toutes les pages (présent sur les 17 pages le 11/12). ❌ Articles toujours signés par l'Organization. Fiche d'identité canonique à mettre à jour avec 20 dictées / 8 h.
+- **Vérif 13/12 (déploiement 20:49 UTC)** : ✅ sameAs Organization = linkedin.com/company/napoleonmedical + Pappers ; ✅ legalName, adresse Le Soler, foundingDate, téléphone, TVA, SIREN ; ✅ Person Quentin sameAs (LinkedIn perso + idRef), Person Laury avec @id ; ✅ liens LinkedIn des fondateurs sur /a-propos ; ✅ llms.txt aligné sur /tarifs (20 dictées, 8 h). ⚠️ Le lien LinkedIn du pied de page est visible pour les humains (Quentin le confirme) mais n'est plus dans le HTML statique : il est désormais injecté par JavaScript (js/app/5a39d9942a5e.js), donc invisible pour les robots IA qui n'exécutent pas le JS. Recommandé : le remettre en dur dans le HTML généré. ❌ Articles toujours signés par l'Organization ; Quentin a validé le 13/12 la signature « Dr Quentin Verani » (à faire dans la source du site, hors dépôt : byline visible, author JSON-LD, .md). Fiche d'identité canonique à mettre à jour avec 20 dictées / 8 h.
 - Questions ouvertes pour Quentin : le programme « Prêtez votre voix » est-il arrêté ? La base de mesure (10 prompts × 6 moteurs) a-t-elle été faite en novembre ? Bing Webmaster Tools est-il configuré ?
