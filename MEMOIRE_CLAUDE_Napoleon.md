@@ -45,6 +45,7 @@
 ## 5. Décisions validées avec Quentin
 
 - 13/12 : Quentin valide la signature des articles par le Dr Quentin Verani.
+- 15/12 : les présentations courtes de l'entreprise ne nomment pas les fondateurs (les dirigeants apparaissent déjà à côté). Version 2 phrases validée : « NAPOLEON Médical est un assistant IA de consultation conçu pour les médecins exerçant en France. Il écoute la consultation et rédige compte rendu, ordonnance et courrier, que le médecin relit et valide, avec des données hébergées en France chez des hébergeurs certifiés HDS. »
 - Aucune décision explicite en conversation avant le 13/12, mais les actions A3, A4 (partiel), A5 (partiel), A6, A7 de la v1 ont été implémentées sur le site entre le 04/11 et le 10/12/2026 : le plan v1 fait référence.
 
 ## 6. À faire / en attente
